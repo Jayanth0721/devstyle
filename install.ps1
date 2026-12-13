@@ -1,11 +1,6 @@
----
-
-### 2. `install.ps1`
-
-```powershell
 $ErrorActionPreference = "Stop"
 
-Write-Host "=== 1. Installing CLI Tools (RTK, Graphify & Strix) ===" -ForegroundColor Cyan
+Write-Host "=== 1. Installing CLI Tools (RTK, Graphify, Strix & SkillSpector) ===" -ForegroundColor Cyan
 if (Get-Command winget -ErrorAction SilentlyContinue) {
     winget install rtk-ai.rtk --accept-package-agreements --accept-source-agreements
 } else {
@@ -15,8 +10,9 @@ if (Get-Command winget -ErrorAction SilentlyContinue) {
 if (Get-Command uv -ErrorAction SilentlyContinue) {
     uv tool install graphify
     uv tool install strix-agent
+    uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git
 } else {
-    Write-Warning "uv not found. Install uv (https://docs.astral.sh/uv/) to install Graphify and Strix."
+    Write-Warning "uv not found. Install uv (https://docs.astral.sh/uv/) to install Graphify, Strix, and SkillSpector."
 }
 
 Write-Host "`n=== 2. Installing Global AI Agent Skills ===" -ForegroundColor Cyan
@@ -28,7 +24,9 @@ $skills = @(
     "mattpocock/skills",
     "DietrichGebert/ponytail",
     "usestrix/strix",
-    "JuliusBrussee/caveman"
+    "NVIDIA/SkillSpector",
+    "JuliusBrussee/caveman",
+    "erkamyaman/unslop-anything"
 )
 
 foreach ($s in $skills) {
@@ -64,24 +62,13 @@ function Merge-JsonConfig {
 $agyPath = "$env:USERPROFILE\.gemini\antigravity\mcp_config.json"
 $ocPath  = "$env:USERPROFILE\.config\opencode\opencode.json"
 
-Write-Host "`n=== 3. Optional UI MCP Setup ===" -ForegroundColor Cyan
+Write-Host "`n=== 3. Optional Toolkits & UI MCP Setup ===" -ForegroundColor Cyan
 
-# Option A: 21st MCP
-$installMagic = Read-Host "Configure 21st MCP (React/Tailwind UI components from 21st.dev)? [y/N]"
-if ($installMagic -match "^[Yy]$") {
-    $magicKey = Read-Host "Paste your 21st.dev API Key (from 21st.dev/settings/api-keys)"
-    if (-not [string]::IsNullOrWhiteSpace($magicKey)) {
-        Merge-JsonConfig -FilePath $agyPath -RootKey "mcpServers" -ServerName "magic" -ServerConfig @{
-            command = "npx"
-            args    = @("-y", "@21st-dev/magic@latest", "API_KEY=$magicKey")
-        }
-        Merge-JsonConfig -FilePath $ocPath -RootKey "mcp" -ServerName "magic" -ServerConfig @{
-            type    = "local"
-            command = @("npx", "-y", "@21st-dev/magic@latest", "API_KEY=$magicKey")
-            enabled = $true
-        }
-        Write-Host "21st MCP merged into Antigravity & OpenCode!" -ForegroundColor Green
-    }
+# Option A: Product Demo Agent Toolkit
+$installDemo = Read-Host "Install Product Demo Agent Toolkit (automated browser demo videos with voiceover)? [y/N]"
+if ($installDemo -match "^[Yy]$") {
+    npx @chapterdev/product-demo-agent-toolkit setup
+    Write-Host "Product Demo Agent Toolkit installed!" -ForegroundColor Green
 }
 
 # Option B: MotionSites.ai MCP
@@ -101,11 +88,8 @@ if ($installMotion -match "^[Yy]$") {
             enabled     = $true
         }
         Write-Host "MotionSites.ai MCP merged into Antigravity & OpenCode!" -ForegroundColor Green
+        Write-Host "For Zed: Add the snippet from README.md into your User settings.json under 'context_servers'." -ForegroundColor Yellow
     }
-}
-
-if (($installMagic -match "^[Yy]$") -or ($installMotion -match "^[Yy]$")) {
-    Write-Host "For Zed: Add the snippet from README.md into your User settings.json under 'context_servers'." -ForegroundColor Yellow
 }
 
 Write-Host "`nAll done! Restart Zed, Antigravity, and OpenCode to load your devstyle setup." -ForegroundColor Green
