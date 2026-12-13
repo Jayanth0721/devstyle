@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-echo "=== 1. Installing CLI Tools (RTK, Graphify & Strix) ==="
+echo "=== 1. Installing CLI Tools (RTK, Graphify, Strix & SkillSpector) ==="
 if [[ "$OSTYPE" == "darwin"* ]]; then
   if command -v brew >/dev/null 2>&1; then
     brew install rtk
@@ -15,8 +15,9 @@ fi
 if command -v uv >/dev/null 2>&1; then
   uv tool install graphify
   uv tool install strix-agent
+  uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git
 else
-  echo "Warning: uv not found. Install uv (https://docs.astral.sh/uv/) to install Graphify and Strix."
+  echo "Warning: uv not found. Install uv (https://docs.astral.sh/uv/) to install Graphify, Strix, and SkillSpector."
 fi
 
 echo -e "\n=== 2. Installing Global AI Agent Skills ==="
@@ -28,7 +29,9 @@ SKILLS=(
   "mattpocock/skills"
   "DietrichGebert/ponytail"
   "usestrix/strix"
+  "NVIDIA/SkillSpector"
   "JuliusBrussee/caveman"
+  "erkamyaman/unslop-anything"
 )
 
 for skill in "${SKILLS[@]}"; do
@@ -68,21 +71,15 @@ PY
 
 AGY_PATH="$HOME/.gemini/antigravity/mcp_config.json"
 OC_PATH="$HOME/.config/opencode/opencode.json"
-CONFIGURED_ANY=false
 
 # Read from /dev/tty so interactive prompts work even when piped via `curl | bash`
 if [ -r /dev/tty ]; then
-  echo -e "\n=== 3. Optional UI MCP Setup ==="
+  echo -e "\n=== 3. Optional Toolkits & UI MCP Setup ==="
 
-  read -r -p "Configure 21st MCP (React/Tailwind UI components from 21st.dev)? [y/N]: " install_magic < /dev/tty
-  if [[ "$install_magic" =~ ^[Yy]$ ]]; then
-    read -r -p "Paste your 21st.dev API Key (from 21st.dev/settings/api-keys): " magic_key < /dev/tty
-    if [[ -n "$magic_key" ]]; then
-      merge_json_config "$AGY_PATH" "mcpServers" "magic" "{\"command\":\"npx\",\"args\":[\"-y\",\"@21st-dev/magic@latest\",\"API_KEY=$magic_key\"]}"
-      merge_json_config "$OC_PATH" "mcp" "magic" "{\"type\":\"local\",\"command\":[\"npx\",\"-y\",\"@21st-dev/magic@latest\",\"API_KEY=$magic_key\"],\"enabled\":true}"
-      echo "21st MCP merged into Antigravity & OpenCode!"
-      CONFIGURED_ANY=true
-    fi
+  read -r -p "Install Product Demo Agent Toolkit (automated browser demo videos with voiceover)? [y/N]: " install_demo < /dev/tty
+  if [[ "$install_demo" =~ ^[Yy]$ ]]; then
+    npx @chapterdev/product-demo-agent-toolkit setup
+    echo "Product Demo Agent Toolkit installed!"
   fi
 
   read -r -p "Configure MotionSites.ai MCP (animated web sections)? [y/N]: " install_motion < /dev/tty
@@ -92,12 +89,8 @@ if [ -r /dev/tty ]; then
       merge_json_config "$AGY_PATH" "mcpServers" "motionsites" "{\"command\":\"npx\",\"args\":[\"-y\",\"@motionsites/mcp-server\"],\"env\":{\"MOTIONSITES_API_KEY\":\"$motion_key\"}}"
       merge_json_config "$OC_PATH" "mcp" "motionsites" "{\"type\":\"local\",\"command\":[\"npx\",\"-y\",\"@motionsites/mcp-server\"],\"environment\":{\"MOTIONSITES_API_KEY\":\"$motion_key\"},\"enabled\":true}"
       echo "MotionSites.ai MCP merged into Antigravity & OpenCode!"
-      CONFIGURED_ANY=true
+      echo "For Zed: Add the snippet from README.md into your User settings.json under 'context_servers'."
     fi
-  fi
-
-  if [ "$CONFIGURED_ANY" = true ]; then
-    echo "For Zed: Add the snippet from README.md into your User settings.json under 'context_servers'."
   fi
 fi
 
