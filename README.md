@@ -1,10 +1,10 @@
 # devstyle
 
-> One-stop setup for high-efficiency **Agent Skills (`SKILL.md`)**, CLI token compressors, skill security scanners, and UI/Testing toolkits across **Zed**, **Google Antigravity**, and **OpenCode**.
+> One-stop setup for high-efficiency **Agent Skills (`SKILL.md`)**, CLI token compressors, skill security scanners, architecture diagramming, and UI/Testing toolkits across **Zed**, **Google Antigravity**, and **OpenCode**.
 
 ---
 
-## Included Skills & Tools (13 Core + 3 Optional Add-Ons)
+## Included Skills & Tools (14 Core + 3 Optional Add-Ons)
 
 | Sl. No. | Category | Skill / Tool | Source / Package | Purpose |
 | :---: | :--- | :--- | :--- | :--- |
@@ -15,21 +15,22 @@
 | 5 | **Workflow & Code** | **Superpowers** | `obra/superpowers` | Enforces spec → plan → TDD → review workflows |
 | 6 | **Workflow & Code** | **Matt Pocock's Skills** | `mattpocock/skills` | `grill-me`, TDD, PRD planning, and engineering workflows |
 | 7 | **Workflow & Code** | **Ponytail** | `DietrichGebert/ponytail` | YAGNI & minimal-complexity senior engineer rules |
-| 8 | **Testing & QA** | **Webapp Testing** | `anthropics/skills` | Automated browser UI testing & visual verification |
-| 9 | **Security** | **Strix** *(CLI + Skills)* | `usestrix/strix` | Autonomous dynamic penetration testing & vulnerability fixes |
-| 10 | **Skill Security** | **SkillSpector** *(CLI + Skill)* | `NVIDIA/SkillSpector` | Scans third-party `SKILL.md` & MCP servers for prompt injection & supply-chain risks |
-| 11 | **UI & Design** | **Frontend Design** | `anthropics/skills` | Anthropic's official high-craft frontend design skill |
-| 12 | **UI & Design** | **Impeccable** | `pbakaus/impeccable` | Design vocabulary (`audit`, `polish`, `critique`) & 62-rule anti-slop detector |
-| 13 | **UI & Design** | **unslop-anything** | `erkamyaman/unslop-anything` | Static AST/code UI & UX flaw detector for web & mobile (SwiftUI, Compose, Flutter, RN) |
-| 14 | **Demo Toolkit** *(Opt.)* | **Product Demo Agent Toolkit** | `@chapterdev/product-demo-agent-toolkit` | Records synced product demo videos with smooth cursor, zoom & voiceover |
-| 15 | **Mobile QA** *(Opt.)* | **Mobile Agent Testers** | `pierridotite/mobile-agent-testers` | Parallel AI persona testing on iOS/Android emulators via GitHub Actions |
-| 16 | **UI MCP** *(Opt.)* | **MotionSites.ai MCP** | `@motionsites/mcp-server` | Animated web sections & landing-page primitives |
+| 8 | **Docs & Diagrams** | **SeeCode** | `Aryanutkarsh/seecode` | Generates animated, interactive architecture & system diagrams from code |
+| 9 | **Testing & QA** | **Webapp Testing** | `anthropics/skills` | Automated browser UI testing & visual verification |
+| 10 | **Security** | **Strix** *(CLI + Skills)* | `usestrix/strix` | Autonomous dynamic penetration testing & vulnerability fixes |
+| 11 | **Skill Security** | **SkillSpector** *(CLI + Skill)* | `NVIDIA/SkillSpector` | Scans third-party `SKILL.md` & MCP servers for prompt injection & supply-chain risks |
+| 12 | **UI & Design** | **Frontend Design** | `anthropics/skills` | Anthropic's official high-craft frontend design skill |
+| 13 | **UI & Design** | **Impeccable** | `pbakaus/impeccable` | Design vocabulary (`audit`, `polish`, `critique`) & 62-rule anti-slop detector |
+| 14 | **UI & Design** | **unslop-anything** | `erkamyaman/unslop-anything` | Static AST/code UI & UX flaw detector for web & mobile (SwiftUI, Compose, Flutter, RN) |
+| 15 | **Demo Toolkit** *(Opt.)* | **Product Demo Agent Toolkit** | `@chapterdev/product-demo-agent-toolkit` | Records synced product demo videos with smooth cursor, zoom & voiceover |
+| 16 | **Mobile QA** *(Opt.)* | **Mobile Agent Testers** | `pierridotite/mobile-agent-testers` | Parallel AI persona testing on iOS/Android emulators via GitHub Actions |
+| 17 | **UI MCP** *(Opt.)* | **MotionSites.ai MCP** | `@motionsites/mcp-server` | Animated web sections & landing-page primitives |
 
 ---
 
 ## Option 1: One-Line Automated Installer (Recommended)
 
-Installs the CLI tools (`rtk`, `graphify`, `strix`, `skillspector`), links all **10 global Agent Skill packs** across **Zed**, **Google Antigravity**, and **OpenCode**, and prompts to optionally configure **Product Demo Agent Toolkit** and **MotionSites.ai MCP** without overwriting existing config files.
+Installs the CLI tools (`rtk`, `graphify`, `strix`, `skillspector`), links all **11 global Agent Skill packs** across **Zed**, **Google Antigravity**, and **OpenCode**, and prompts to optionally configure **Product Demo Agent Toolkit** and **MotionSites.ai MCP** without overwriting existing config files.
 
 ### Windows (PowerShell)
 ```powershell
@@ -53,6 +54,8 @@ In **Zed**, open **Agent Settings → Skills → Import from URL** and paste any
   `https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md`
 * **Caveman (Output Compression):**
   `https://github.com/JuliusBrussee/caveman/blob/main/skills/caveman/SKILL.md`
+* **SeeCode (Interactive Architecture Diagrams):**
+  `https://github.com/Aryanutkarsh/seecode/blob/main/skills/seecode/SKILL.md`
 * **unslop-anything (Web & Mobile UI Audit):**
   `https://github.com/erkamyaman/unslop-anything/blob/main/skills/unslop-anything/SKILL.md`
 * **SkillSpector (Skill Security Scanner):**
@@ -86,6 +89,7 @@ npx skills add upstash/context7 -g
 npx skills add obra/superpowers -g
 npx skills add mattpocock/skills -g
 npx skills add DietrichGebert/ponytail -g
+npx skills add Aryanutkarsh/seecode -g
 npx skills add usestrix/strix -g
 npx skills add NVIDIA/SkillSpector -g
 npx skills add JuliusBrussee/caveman -g
@@ -106,6 +110,7 @@ npx skills add upstash/context7 -g
 npx skills add obra/superpowers -g
 npx skills add mattpocock/skills -g
 npx skills add DietrichGebert/ponytail -g
+npx skills add Aryanutkarsh/seecode -g
 npx skills add usestrix/strix -g
 npx skills add NVIDIA/SkillSpector -g
 npx skills add JuliusBrussee/caveman -g
@@ -126,6 +131,7 @@ npx skills add upstash/context7 -g
 npx skills add obra/superpowers -g
 npx skills add mattpocock/skills -g
 npx skills add DietrichGebert/ponytail -g
+npx skills add Aryanutkarsh/seecode -g
 npx skills add usestrix/strix -g
 npx skills add NVIDIA/SkillSpector -g
 npx skills add JuliusBrussee/caveman -g
@@ -177,12 +183,13 @@ To add it to **Zed**, open User `settings.json` (`Ctrl+Shift+P` → `zed: open s
 | 5 | **Superpowers** | Ask agent to *"brainstorm and plan..."* | Enforces spec → plan → TDD → review |
 | 6 | **Matt Pocock** | Ask agent to `grill-me` on your plan | Stress-tests architecture & edge cases |
 | 7 | **Ponytail** | Active automatically on code edits | Enforces YAGNI & minimal complexity |
-| 8 | **Webapp Testing** | Ask agent to *"test the running app in browser"* | Launches browser checks & screenshots |
-| 9 | **Strix** | Run `strix -t ./` or ask for a security scan | Runs dynamic autonomous vulnerability checks |
-| 10 | **SkillSpector** | Run `skillspector scan <repo-or-dir> --no-llm` | Audits third-party skills for prompt injection & malware |
-| 11 | **Frontend Design** | Ask agent to *"build a landing page / UI..."* | Generates high-craft, non-generic layouts |
-| 12 | **Impeccable** | Ask agent to `audit`, `polish`, or `critique` UI | Runs 62-rule anti-slop & UI/UX craft checks |
-| 13 | **unslop-anything** | Type `/unslop-anything review` or `treat` | Static AST/code UX & accessibility audit (Web + Mobile) |
+| 8 | **SeeCode** | Ask agent to *"diagram the architecture with seecode"* | Generates interactive HTML/SVG/MP4 system diagrams |
+| 9 | **Webapp Testing** | Ask agent to *"test the running app in browser"* | Launches browser checks & screenshots |
+| 10 | **Strix** | Run `strix -t ./` or ask for a security scan | Runs dynamic autonomous vulnerability checks |
+| 11 | **SkillSpector** | Run `skillspector scan <repo-or-dir> --no-llm` | Audits third-party skills for prompt injection & malware |
+| 12 | **Frontend Design** | Ask agent to *"build a landing page / UI..."* | Generates high-craft, non-generic layouts |
+| 13 | **Impeccable** | Ask agent to `audit`, `polish`, or `critique` UI | Runs 62-rule anti-slop & UI/UX craft checks |
+| 14 | **unslop-anything** | Type `/unslop-anything review` or `treat` | Static AST/code UX & accessibility audit (Web + Mobile) |
 
 ---
 
