@@ -1,10 +1,10 @@
 # devstyle
 
-> One-stop setup for high-efficiency **Agent Skills (`SKILL.md`)**, CLI token compressors, and UI/Security MCPs across **Zed**, **Google Antigravity**, and **OpenCode**.
+> One-stop setup for high-efficiency **Agent Skills (`SKILL.md`)**, CLI token compressors, skill security scanners, and UI/Testing toolkits across **Zed**, **Google Antigravity**, and **OpenCode**.
 
 ---
 
-## Included Skills & Tools (11 Core + 2 Optional MCPs)
+## Included Skills & Tools (13 Core + 3 Optional Add-Ons)
 
 | Sl. No. | Category | Skill / Tool | Source / Package | Purpose |
 | :---: | :--- | :--- | :--- | :--- |
@@ -17,16 +17,19 @@
 | 7 | **Workflow & Code** | **Ponytail** | `DietrichGebert/ponytail` | YAGNI & minimal-complexity senior engineer rules |
 | 8 | **Testing & QA** | **Webapp Testing** | `anthropics/skills` | Automated browser UI testing & visual verification |
 | 9 | **Security** | **Strix** *(CLI + Skills)* | `usestrix/strix` | Autonomous dynamic penetration testing & vulnerability fixes |
-| 10 | **UI & Design** | **Frontend Design** | `anthropics/skills` | Anthropic's official high-craft frontend design skill |
-| 11 | **UI & Design** | **Impeccable** | `pbakaus/impeccable` | Design vocabulary (`audit`, `polish`, `critique`) & 62-rule anti-slop detector |
-| 12 | **UI MCP** *(Opt.)* | **21st MCP** | `@21st-dev/magic` | Fetches & generates modern React/Tailwind UI components |
-| 13 | **UI MCP** *(Opt.)* | **MotionSites.ai MCP** | `@motionsites/mcp-server` | Animated web sections & landing-page primitives |
+| 10 | **Skill Security** | **SkillSpector** *(CLI + Skill)* | `NVIDIA/SkillSpector` | Scans third-party `SKILL.md` & MCP servers for prompt injection & supply-chain risks |
+| 11 | **UI & Design** | **Frontend Design** | `anthropics/skills` | Anthropic's official high-craft frontend design skill |
+| 12 | **UI & Design** | **Impeccable** | `pbakaus/impeccable` | Design vocabulary (`audit`, `polish`, `critique`) & 62-rule anti-slop detector |
+| 13 | **UI & Design** | **unslop-anything** | `erkamyaman/unslop-anything` | Static AST/code UI & UX flaw detector for web & mobile (SwiftUI, Compose, Flutter, RN) |
+| 14 | **Demo Toolkit** *(Opt.)* | **Product Demo Agent Toolkit** | `@chapterdev/product-demo-agent-toolkit` | Records synced product demo videos with smooth cursor, zoom & voiceover |
+| 15 | **Mobile QA** *(Opt.)* | **Mobile Agent Testers** | `pierridotite/mobile-agent-testers` | Parallel AI persona testing on iOS/Android emulators via GitHub Actions |
+| 16 | **UI MCP** *(Opt.)* | **MotionSites.ai MCP** | `@motionsites/mcp-server` | Animated web sections & landing-page primitives |
 
 ---
 
 ## Option 1: One-Line Automated Installer (Recommended)
 
-Installs the CLI tools (`rtk`, `graphify`, `strix`), links all **9 global Agent Skill packs** across **Zed**, **Google Antigravity**, and **OpenCode**, and safely merges **21st MCP** and/or **MotionSites.ai MCP** into your existing config files without overwriting them.
+Installs the CLI tools (`rtk`, `graphify`, `strix`, `skillspector`), links all **10 global Agent Skill packs** across **Zed**, **Google Antigravity**, and **OpenCode**, and prompts to optionally configure **Product Demo Agent Toolkit** and **MotionSites.ai MCP** without overwriting existing config files.
 
 ### Windows (PowerShell)
 ```powershell
@@ -50,12 +53,16 @@ In **Zed**, open **Agent Settings → Skills → Import from URL** and paste any
   `https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md`
 * **Caveman (Output Compression):**
   `https://github.com/JuliusBrussee/caveman/blob/main/skills/caveman/SKILL.md`
+* **unslop-anything (Web & Mobile UI Audit):**
+  `https://github.com/erkamyaman/unslop-anything/blob/main/skills/unslop-anything/SKILL.md`
+* **SkillSpector (Skill Security Scanner):**
+  `https://github.com/NVIDIA/SkillSpector/blob/main/skills/skill-inspector/SKILL.md`
 * **RTK (Terminal Token Compressor):**
   `https://github.com/rtk-ai/rtk/blob/develop/CLAUDE.md`
 * **Graphify (Codebase Graph):**
   `https://github.com/Graphify-Labs/graphify/blob/v8/graphify/skill.md`
 
-*(Note: For **RTK**, **Graphify**, and **Strix**, also install their CLI binaries below so Zed's terminal tool can execute them).*
+*(Note: For **RTK**, **Graphify**, **Strix**, and **SkillSpector**, also install their CLI binaries below so Zed's terminal tool can execute them).*
 
 ---
 
@@ -63,7 +70,7 @@ In **Zed**, open **Agent Settings → Skills → Import from URL** and paste any
 
 ### Prerequisites
 * **Node.js 18+** (for `npx skills` and MCP servers)
-* **Python 3.11+ & `uv`** (for `graphify` and `strix`)
+* **Python 3.12 / 3.13 & `uv`** (for `graphify`, `strix-agent`, and `skillspector`)
 * **Docker** *(optional, required only when running local `strix` security sandboxes)*
 
 ### Windows (PowerShell)
@@ -71,6 +78,7 @@ In **Zed**, open **Agent Settings → Skills → Import from URL** and paste any
 winget install rtk-ai.rtk
 uv tool install graphify
 uv tool install strix-agent
+uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git
 
 npx skills add anthropics/skills@frontend-design -g
 npx skills add anthropics/skills@webapp-testing -g
@@ -79,7 +87,9 @@ npx skills add obra/superpowers -g
 npx skills add mattpocock/skills -g
 npx skills add DietrichGebert/ponytail -g
 npx skills add usestrix/strix -g
+npx skills add NVIDIA/SkillSpector -g
 npx skills add JuliusBrussee/caveman -g
+npx skills add erkamyaman/unslop-anything -g
 npx impeccable install --scope=global
 ```
 
@@ -88,6 +98,7 @@ npx impeccable install --scope=global
 brew install rtk
 uv tool install graphify
 uv tool install strix-agent
+uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git
 
 npx skills add anthropics/skills@frontend-design -g
 npx skills add anthropics/skills@webapp-testing -g
@@ -96,7 +107,9 @@ npx skills add obra/superpowers -g
 npx skills add mattpocock/skills -g
 npx skills add DietrichGebert/ponytail -g
 npx skills add usestrix/strix -g
+npx skills add NVIDIA/SkillSpector -g
 npx skills add JuliusBrussee/caveman -g
+npx skills add erkamyaman/unslop-anything -g
 npx impeccable install --scope=global
 ```
 
@@ -105,6 +118,7 @@ npx impeccable install --scope=global
 curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh
 uv tool install graphify
 uv tool install strix-agent
+uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git
 
 npx skills add anthropics/skills@frontend-design -g
 npx skills add anthropics/skills@webapp-testing -g
@@ -113,25 +127,33 @@ npx skills add obra/superpowers -g
 npx skills add mattpocock/skills -g
 npx skills add DietrichGebert/ponytail -g
 npx skills add usestrix/strix -g
+npx skills add NVIDIA/SkillSpector -g
 npx skills add JuliusBrussee/caveman -g
+npx skills add erkamyaman/unslop-anything -g
 npx impeccable install --scope=global
 ```
 
 ---
 
-## Optional: UI MCP Setup (21st MCP & MotionSites.ai)
+## Optional Add-Ons: Demo Toolkit, Mobile QA & UI MCP
 
-During the automated install (`install.ps1` / `install.sh`), choose **`y`** when prompted to automatically merge **21st MCP** and/or **MotionSites.ai MCP** into **Google Antigravity** (`~/.gemini/antigravity/mcp_config.json`) and **OpenCode** (`~/.config/opencode/opencode.json`).
+### 1. Product Demo Agent Toolkit (Local Launch Videos)
+Choose **`y`** during automated install or run manually to record browser product demos with natural cursor movement, auto-zoom, and synced voiceovers:
+```bash
+npx @chapterdev/product-demo-agent-toolkit setup
+```
 
-### Adding to Zed (`settings.json`)
-Open User `settings.json` (`Ctrl+Shift+P` → `zed: open settings file`) and add your chosen server(s) under `"context_servers"`:
+### 2. Mobile Agent Testers (CI Mobile QA)
+For React Native, Flutter, iOS, or Android repos, run parallel AI persona testers on GitHub Actions emulators without writing test scripts:
+* Repo & Workflow Setup: [`pierridotite/mobile-agent-testers`](https://github.com/pierridotite/mobile-agent-testers)
+
+### 3. MotionSites.ai MCP (Animated Web Sections)
+During automated install (`install.ps1` / `install.sh`), choose **`y`** when prompted to automatically merge **MotionSites.ai MCP** into **Google Antigravity** (`~/.gemini/antigravity/mcp_config.json`) and **OpenCode** (`~/.config/opencode/opencode.json`).
+
+To add it to **Zed**, open User `settings.json` (`Ctrl+Shift+P` → `zed: open settings file`) and add under `"context_servers"`:
 
 ```json
 "context_servers": {
-  "magic": {
-    "command": "npx",
-    "args": ["-y", "@21st-dev/magic@latest", "API_KEY=YOUR_21ST_DEV_API_KEY"]
-  },
   "motionsites": {
     "command": "npx",
     "args": ["-y", "@motionsites/mcp-server"],
@@ -157,9 +179,10 @@ Open User `settings.json` (`Ctrl+Shift+P` → `zed: open settings file`) and add
 | 7 | **Ponytail** | Active automatically on code edits | Enforces YAGNI & minimal complexity |
 | 8 | **Webapp Testing** | Ask agent to *"test the running app in browser"* | Launches browser checks & screenshots |
 | 9 | **Strix** | Run `strix -t ./` or ask for a security scan | Runs dynamic autonomous vulnerability checks |
-| 10 | **Frontend Design** | Ask agent to *"build a landing page / UI..."* | Generates high-craft, non-generic layouts |
-| 11 | **Impeccable** | Ask agent to `audit`, `polish`, or `critique` UI | Runs 62-rule anti-slop & UI/UX craft checks |
-| 12 | **21st MCP** | Type `/ui <component description>` in chat | Fetches modern React/Tailwind components |
+| 10 | **SkillSpector** | Run `skillspector scan <repo-or-dir> --no-llm` | Audits third-party skills for prompt injection & malware |
+| 11 | **Frontend Design** | Ask agent to *"build a landing page / UI..."* | Generates high-craft, non-generic layouts |
+| 12 | **Impeccable** | Ask agent to `audit`, `polish`, or `critique` UI | Runs 62-rule anti-slop & UI/UX craft checks |
+| 13 | **unslop-anything** | Type `/unslop-anything review` or `treat` | Static AST/code UX & accessibility audit (Web + Mobile) |
 
 ---
 
