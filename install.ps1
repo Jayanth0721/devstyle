@@ -23,6 +23,7 @@ $skills = @(
     "obra/superpowers",
     "mattpocock/skills",
     "DietrichGebert/ponytail",
+    "Aryanutkarsh/seecode",
     "usestrix/strix",
     "NVIDIA/SkillSpector",
     "JuliusBrussee/caveman",
